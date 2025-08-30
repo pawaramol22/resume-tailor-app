@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app/uploads:/app/app/uploads
+      - ./app/outputs:/app/app/outputs
+      - ./resume_tailor.db:/app/resume_tailor.db
+    environment:
+      - DATABASE_URL=sqlite:///./resume_tailor.db
+    env_file:
+      - .env
+    restart: unless-stopped

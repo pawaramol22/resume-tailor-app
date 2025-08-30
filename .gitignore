@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Database
+resume_tailor.db
+
+# Environment
+.env
+
+# Migrations
+migrations/*.pyc
+
+# Output files
+app/outputs/*
+!app/outputs/.gitkeep
+
+# Uploads
+app/uploads/*
+!app/uploads/.gitkeep
+
+# Static files (optional, if generated)
+app/static/css/*.css
+app/static/js/*.js
+
+# Logs
+*.log
+
+# Notebooks
+*.ipynb_checkpoints
+
+# Other
+*.swp
+*.swo

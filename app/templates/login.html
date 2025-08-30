@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Resume Tailor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header -->
+        <header class="bg-primary text-white py-4 mb-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="mb-0">
+                            <i class="fas fa-file-alt me-2"></i>
+                            Resume Tailor
+                        </h1>
+                        <p class="mb-0 opacity-75">AI-Powered Resume Customization for ATS Optimization</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="badge bg-light text-dark fs-6 me-3" style="background-color: var(--neutral-light) !important; color: var(--neutral-dark) !important;">
+                            <i class="fas fa-robot me-1"></i>
+                            Powered by AI
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-white border-0 py-4">
+                            <h2 class="card-title text-center mb-0">
+                                <i class="fas fa-sign-in-alt me-2 text-primary"></i>
+                                Login to Your Account
+                            </h2>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="loginForm">
+                                <div class="mb-4">
+                                    <label for="username" class="form-label fw-bold">
+                                        <i class="fas fa-user me-1" style="color: var(--neutral-dark);"></i>
+                                        Username
+                                    </label>
+                                    <input type="text" class="form-control" id="username" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="password" class="form-label fw-bold">
+                                        <i class="fas fa-lock me-1" style="color: var(--neutral-dark);"></i>
+                                        Password
+                                    </label>
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, var(--neutral-dark) 0%, var(--neutral-medium) 100%); border: none;">
+                                        <i class="fas fa-sign-in-alt me-2"></i>
+                                        Login
+                                    </button>
+                                </div>
+                            </form>
+                            <div id="loginError" class="text-danger mt-3 text-center" style="display:none;"></div>
+                            <div class="mt-3 text-center">
+                                <a href="/forgot-password" class="text-primary text-decoration-none">
+                                    <i class="fas fa-key me-1"></i>
+                                    Forgot Password?
+                                </a>
+                            </div>
+                            <div class="mt-3 text-center">
+                                <span class="text-muted">Don't have an account? </span>
+                                <a href="/signup" class="text-primary fw-bold">Sign up here</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        const formData = new FormData();
+        formData.append('username', username);
+        formData.append('password', password);
+        try {
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            if (response.ok) {
+                localStorage.setItem('access_token', data.access_token);
+                window.location.href = '/'; // Redirect to home or dashboard
+            } else {
+                document.getElementById('loginError').textContent = data.detail || 'Login failed.';
+                document.getElementById('loginError').style.display = 'block';
+            }
+        } catch (err) {
+            document.getElementById('loginError').textContent = 'Network error.';
+            document.getElementById('loginError').style.display = 'block';
+        }
+    });
+    </script>
+</body>
+</html>
